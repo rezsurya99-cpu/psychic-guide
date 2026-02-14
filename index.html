@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Reza with Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --dark-red: #a4133c;
+            --cream: #fffcf2;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background: #ffdae0;
+            font-family: 'Quicksand', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow: hidden;
+        }
+
+        .flower {
+            position: fixed; top: -50px; font-size: 24px;
+            pointer-events: none; z-index: 999;
+            animation: fall linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        .book {
+            width: 85%; max-width: 400px;
+            background: var(--cream);
+            height: 620px;
+            border-radius: 10px 20px 20px 10px;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.15);
+            border-left: 12px solid var(--dark-red);
+            position: relative; padding: 25px;
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; transition: 0.3s;
+        }
+
+        .page { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .hidden { display: none; }
+
+        .photo-frame {
+            width: 170px; height: 170px;
+            border: 8px solid white;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            border-radius: 5px; margin-bottom: 15px;
+            object-fit: cover;
+            animation: blinkFrame 2s infinite alternate;
+        }
+
+        @keyframes blinkFrame {
+            0% { border-color: white; transform: scale(1); }
+            100% { border-color: var(--pink); transform: scale(1.03); box-shadow: 0 0 20px var(--pink); }
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--dark-red); font-size: 1.6rem; margin: 10px 0; }
+        p { font-size: 0.95rem; color: #333; line-height: 1.4; font-weight: 500; }
+
+        button {
+            background: var(--pink); color: white; border: none;
+            padding: 12px 25px; border-radius: 30px; cursor: pointer;
+            font-weight: bold; margin-top: 15px; transition: 0.3s;
+        }
+        button:hover { background: var(--dark-red); transform: scale(1.1); }
+
+        #noBtn { position: absolute; transition: 0.1s; z-index: 999; }
+        input[type=range] { width: 90%; accent-color: var(--pink); margin: 20px 0; }
+
+        /* Style khusus untuk Container Video Kapwing */
+        .video-wrapper {
+            width: 100%;
+            height: 320px; /* Ukuran pas untuk dalam buku */
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--pink);
+            background: #000;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="book" id="bookContainer">
+    
+    <div id="page1" class="page">
+        <img src="https://i.ibb.co.com/bpPShM6/IMG-1997.jpg" class="photo-frame">
+        <h1>E-Book Cinta Reza ❤️</h1>
+        <p>Buku ini cuma bisa dibuka sama orang yang paling disayang Reza Ganteng.</p>
+        <button onclick="startBook()">Buka Halaman 1 ✨</button>
+    </div>
+
+    <div id="page2" class="page hidden">
+        <img src="https://i.ibb.co.com/mPkHyyw/a731f0fa-d143-40bd-8cdb-1918653b3a3f.jpg" class="photo-frame">
+        <h1>Eits, Tunggu Dulu!</h1>
+        <p>Jawab jujur, Reza itu cowok paling ganteng sedunia kan?</p>
+        <div style="height: 100px; position: relative; width: 100%; margin-top: 20px;">
+            <button onclick="nextPage(3)">Iya, Fix Gak Ada Lawan!</button>
+            <button id="noBtn" onmouseover="moveBtn()">Enggak Wlee</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page hidden">
+        <div class="video-wrapper">
+            <iframe allow="autoplay; gyroscope;" allowfullscreen height="100%" referrerpolicy="strict-origin" src="https://www.kapwing.com/e/699032a14a0cdafc4654030a" style="border:0; height:100%; left:0; overflow:hidden; position:absolute; top:0; width:100%" title="Embedded content made on Kapwing" width="100%"></iframe>
+        </div>
+        <h1>Spesial Buat Kamu</h1>
+        <p>Tonton sampai habis ya sayang...</p>
+        <button onclick="nextPage(4)">Lanjut Baca ❤️</button>
+    </div>
+
+    <div id="page4" class="page hidden">
+        <img src="https://i.ibb.co.com/Lh2vv6mS/IMG-1364.jpg" class="photo-frame">
+        <h1>Kenapa Sayang Aku?</h1>
+        <p>Aku pengen tau nih alasannya apa:</p>
+        <select id="alasan" style="padding: 10px; border-radius: 10px; border: 2px solid var(--pink); width: 80%;">
+            <option>Sifatnya yang super sabar</option>
+            <option>Gantengnya bikin salting</option>
+            <option>Karena dia perhatian banget</option>
+            <option>Gak tau, pokoknya cinta!</option>
+        </select>
+        <button onclick="nextPage(5)">Simpan Alasan</button>
+    </div>
+
+    <div id="page5" class="page hidden">
+        <img src="https://i.ibb.co.com/pjmnLWBY/IMG-1326.jpg" class="photo-frame">
+        <h1>Pesan Buat Reza Ganteng</h1>
+        <p>Tulis pesan atau harapanmu buat Reza di sini ya:</p>
+        <textarea id="pesan" style="width: 80%; height: 60px; border-radius: 10px; border: 2px solid var(--pink); padding: 10px;" placeholder="Tulis di sini..."></textarea>
+        <button onclick="nextPage(6)">Kirim ke Hati Reza</button>
+    </div>
+
+    <div id="page6" class="page hidden">
+        <img src="https://i.ibb.co.com/wN4hmHKj/IMG-0925.jpg" class="photo-frame">
+        <h1>Seberapa Sayang?</h1>
+        <p>Buktikan dengan geser slider ini sampai 1000%!</p>
+        <input type="range" id="loveSlider" min="0" max="1000" value="0" oninput="updateLove(this.value)">
+        <h2 id="loveVal" style="color: var(--pink); font-size: 2.5rem;">0%</h2>
+        <div id="finalBtn" class="hidden">
+            <button onclick="nextPage(7)">Lihat Akhir Cerita ✨</button>
+        </div>
+    </div>
+
+    <div id="page7" class="page hidden">
+        <div style="display: flex; gap: 5px;">
+            <img src="https://i.ibb.co.com/BHmZsV23/f09e206b-67d2-48b2-adaa-3ffb431c7ab5.jpg" style="width: 70px; height: 70px; object-fit: cover; border-radius: 50%;">
+            <img src="https://i.ibb.co.com/Rkn4w5ZK/1f73bf5e-7b89-498c-a630-b6b9d8f6c66e.jpg" style="width: 70px; height: 70px; object-fit: cover; border-radius: 50%;">
+        </div>
+        <h1>Happy Valentine! ❤️</h1>
+        <p>Terima kasih sudah melengkapi cerita hidup Reza.</p>
+        <p><strong>I Love You 1000% Forever!</strong></p>
+        <button onclick="location.reload()">Baca Ulang 🥰</button>
+    </div>
+
+</div>
+
+<script>
+    const music = document.getElementById('bgMusic');
+
+    function startBook() {
+        music.play();
+        nextPage(2);
+    }
+
+    function nextPage(n) {
+        // Berhenti musik saat di halaman video (Halaman 3)
+        if (n === 3) {
+            music.pause();
+        } else {
+            // Putar lagi musik di halaman lain
+            if (music.paused && n > 1) music.play();
+        }
+
+        document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+        document.getElementById('page' + n).classList.remove('hidden');
+    }
+
+    function moveBtn() {
+        const btn = document.getElementById('noBtn');
+        btn.style.left = Math.random() * 70 + '%';
+        btn.style.top = Math.random() * 70 + '%';
+    }
+
+    function updateLove(v) {
+        document.getElementById('loveVal').innerText = v + '%';
+        if(v > 100) createFlower();
+        if(v == 1000) {
+            document.getElementById('finalBtn').classList.remove('hidden');
+            for(let i=0; i<80; i++) setTimeout(createFlower, i*60);
+        }
+    }
+
+    function createFlower() {
+        const symbols = ['🌹', '❤️', '💖', '✨', '🌸', '😘'];
+        const f = document.createElement('div');
+        f.className = 'flower';
+        f.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+        f.style.left = Math.random() * 100 + 'vw';
+        f.style.animationDuration = (Math.random()*2 + 3) + 's';
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 5000);
+    }
+</script>
+</body>
+</html>
